@@ -77,7 +77,7 @@ const TABS = [
 
 const STATS = [
   { value: 7, labelId: "crm.stat.days" },
-  { value: 395, labelId: "crm.stat.tests" },
+  { value: 397, labelId: "crm.stat.tests" },
   { value: 42, labelId: "crm.stat.migrated" },
   { value: 3, labelId: "crm.stat.langs" },
 ];
