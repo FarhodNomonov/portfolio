@@ -11,6 +11,8 @@ const loadCrm = () => import("./crm");
 const CrmCase = lazy(loadCrm);
 const loadVoxly = () => import("./voxly");
 const VoxlyCase = lazy(loadVoxly);
+const loadBotajon = () => import("./botajon");
+const BotajonCase = lazy(loadBotajon);
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -19,6 +21,7 @@ const CASES = [
   { key: "stanford", hash: "#projects" },
   { key: "crm", hash: "#projects-crm", load: loadCrm },
   { key: "voxly", hash: "#projects-voxly", load: loadVoxly },
+  { key: "botajon", hash: "#projects-botajon", load: loadBotajon },
 ];
 const fromHash = () => Math.max(0, CASES.findIndex((c) => c.hash === window.location.hash));
 const isCaseHash = () => CASES.slice(1).some((c) => c.hash === window.location.hash);
@@ -71,7 +74,13 @@ export default function Projects() {
     buttonsRef.current[next]?.focus();
   };
 
-  const labels = ["Stanford Weekly Test", crmTitle, "Voxly"];
+  // Phones get short labels so four tabs fit one row.
+  const labels = [
+    ["Stanford Weekly Test", "Stanford"],
+    [crmTitle, "CRM"],
+    ["Voxly", "Voxly"],
+    ["Boʻtajon", "Boʻtajon"],
+  ];
 
   return (
     <div className="container-site">
@@ -90,11 +99,11 @@ export default function Projects() {
           role="tablist"
           aria-label={intl.formatMessage({ id: "projects.switch.label" })}
           onKeyDown={onKeyDown}
-          className="relative grid w-full grid-cols-3 rounded-full border border-line bg-surface p-1 sm:w-auto"
+          className="relative grid w-full grid-cols-4 rounded-full border border-line bg-surface p-1 sm:w-auto"
         >
           <span
             aria-hidden="true"
-            className="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+            className="absolute inset-y-1 left-1 w-[calc((100%-8px)/4)] rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             style={{ transform: `translateX(${active * 100}%)` }}
           />
           {CASES.map((c, i) => (
@@ -114,7 +123,8 @@ export default function Projects() {
                 active === i ? "text-bg" : "text-muted hover:text-ink"
               }`}
             >
-              {labels[i]}
+              <span className="hidden sm:inline">{labels[i][0]}</span>
+              <span className="sm:hidden">{labels[i][1]}</span>
             </button>
           ))}
         </div>
@@ -133,7 +143,7 @@ export default function Projects() {
               <StanfordCase />
             ) : (
               <Suspense fallback={<div className="min-h-screen" />}>
-                {active === 1 ? <CrmCase title={crmTitle} /> : <VoxlyCase />}
+                {active === 1 ? <CrmCase title={crmTitle} /> : active === 2 ? <VoxlyCase /> : <BotajonCase />}
               </Suspense>
             )}
           </m.div>
