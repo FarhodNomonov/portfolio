@@ -35,6 +35,8 @@
 }
 
 html {
+  touch-action: manipulation; /* no double-tap zoom; pinch still works */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }

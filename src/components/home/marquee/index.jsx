@@ -5,13 +5,13 @@ const TECH = [
   "React",
   "TypeScript",
   "PHP",
-  "Flutter",
+  "React Native",
   "Docker",
   "Redis",
   "PostgreSQL",
   "Tailwind",
   "Telegram API",
-  "Next.js",
+  "Astro",
 ];
 
 function Row({ hidden }) {

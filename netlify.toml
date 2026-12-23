@@ -5,3 +5,19 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Old CV links that were shared before December 2026.
+[[redirects]]
+  from = "/cv/NomonovFarxodRu.pdf"
+  to = "/cv/Farkhod-Nomonov-CV-ru.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/cv/NomonovFarxodUz.pdf"
+  to = "/cv/Farkhod-Nomonov-CV-ru.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/cv/NomonovFarxodEn.pdf"
+  to = "/cv/Farkhod-Nomonov-CV-en.pdf"
+  status = 301

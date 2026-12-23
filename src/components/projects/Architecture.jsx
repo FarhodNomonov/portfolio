@@ -150,6 +150,61 @@ function Diagram({ layout, prefix }) {
   );
 }
 
+const at = (box, node) => ({ ...node, ...box });
+
+/**
+ * Ready canvases for the common shape: who -> interface -> core -> storage in
+ * a line, and two services hanging off the core.
+ */
+export function flowLayouts({ who, face, core, store, left, right }) {
+  return {
+    desktop: {
+      width: 1100,
+      height: 330,
+      nodes: [
+        at({ x: 0, y: 92, w: 190, h: 66 }, who),
+        at({ x: 250, y: 92, w: 220, h: 66 }, face),
+        at({ x: 530, y: 75, w: 240, h: 100, main: true }, core),
+        at({ x: 850, y: 92, w: 250, h: 66 }, store),
+        at({ x: 360, y: 260, w: 250, h: 66 }, left),
+        at({ x: 690, y: 260, w: 250, h: 66 }, right),
+      ],
+      segments: [
+        [190, 125, 250, 125],
+        [470, 125, 530, 125],
+        [770, 125, 850, 125],
+        [650, 175, 650, 220],
+        [485, 220, 650, 220, true],
+        [650, 220, 815, 220],
+        [485, 220, 485, 260],
+        [815, 220, 815, 260],
+      ],
+    },
+    mobile: {
+      width: 340,
+      height: 490,
+      nodes: [
+        at({ x: 50, y: 0, w: 240, h: 52 }, who),
+        at({ x: 50, y: 92, w: 240, h: 58 }, face),
+        at({ x: 40, y: 190, w: 260, h: 70, main: true }, core),
+        at({ x: 50, y: 300, w: 240, h: 58 }, store),
+        at({ x: 2, y: 418, w: 164, h: 70, small: true }, left),
+        at({ x: 174, y: 418, w: 164, h: 70, small: true }, right),
+      ],
+      segments: [
+        [170, 52, 170, 92],
+        [170, 150, 170, 190],
+        [170, 260, 170, 300],
+        [14, 225, 40, 225, true],
+        [14, 225, 14, 390],
+        [14, 390, 256, 390],
+        [84, 390, 84, 418],
+        [256, 390, 256, 418],
+      ],
+    },
+  };
+}
+
 /** Responsive figure: horizontal diagram from md up, vertical one on phones. */
 export function ArchitectureFigure({ desktop, mobile, altId, prefix }) {
   const intl = useIntl();

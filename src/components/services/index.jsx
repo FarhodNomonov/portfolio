@@ -61,6 +61,13 @@ const SERVICES = [
   { titleId: "services.apps.title", textId: "services.apps.text", icon: FiSmartphone, span: "md:col-span-2 lg:col-span-4" },
 ];
 
+const PROCESS = [
+  { titleId: "services.process1.title", textId: "services.process1.text" },
+  { titleId: "services.process2.title", textId: "services.process2.text" },
+  { titleId: "services.process3.title", textId: "services.process3.text" },
+  { titleId: "services.process4.title", textId: "services.process4.text" },
+];
+
 function MiniChat() {
   return (
     <div aria-hidden="true" className="mt-6 space-y-1.5">
@@ -128,7 +135,25 @@ export default function Services() {
         ))}
       </Stagger>
 
-      <Reveal className="mt-10 flex justify-center">
+      <Reveal className="mt-20">
+        <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          <FormattedMessage id="services.process.title" />
+        </h3>
+      </Reveal>
+      <Stagger as="ol" className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {PROCESS.map(({ titleId, textId }) => (
+          <StaggerItem as="li" key={titleId} className="border-t border-ink/20 pt-5">
+            <h4 className="font-display text-base font-semibold leading-snug sm:text-lg">
+              <FormattedMessage id={titleId} />
+            </h4>
+            <p className="mt-2 leading-relaxed text-muted">
+              <FormattedMessage id={textId} />
+            </p>
+          </StaggerItem>
+        ))}
+      </Stagger>
+
+      <Reveal className="mt-14 flex justify-center">
         <button type="button" onClick={openContact} className="btn-primary group">
           <FormattedMessage id="services.cta" />
           <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

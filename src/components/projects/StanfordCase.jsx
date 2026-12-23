@@ -11,7 +11,7 @@ const STACK = [
   "TypeScript",
   "Inertia",
   "Tailwind",
-  "MySQL/PostgreSQL",
+  "PostgreSQL 18",
   "Redis",
   "Docker",
   "GitHub Actions",
@@ -23,7 +23,7 @@ const BADGES = [{ id: "projects.badge", dot: "bg-lime" }];
 const STATS = [
   { value: 5, labelId: "projects.stat.roles" },
   { value: 127, labelId: "projects.stat.actions" },
-  { value: 528, labelId: "projects.stat.tests" },
+  { value: 579, labelId: "projects.stat.tests" },
   { value: 250, prefix: "~", labelId: "projects.stat.students" },
 ];
 

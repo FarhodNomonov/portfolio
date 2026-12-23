@@ -4,8 +4,8 @@ import { useIntl } from "react-intl";
 import Avatar from "../../../assets/img/intro_avatar.png";
 
 const SCRIPT = [
-  { cmd: "php artisan test", out: "✓ 170 passed", tone: "ok" },
-  { cmd: "npx vitest run", out: "✓ 148 passed", tone: "ok" },
+  { cmd: "php artisan test", out: "✓ 405 passed", tone: "ok" },
+  { cmd: "npx vitest run", out: "✓ 255 passed", tone: "ok" },
   { cmd: "git push origin main", out: "🚀 deployed", tone: "info" },
 ];
 
