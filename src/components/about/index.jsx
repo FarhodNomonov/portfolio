@@ -1,16 +1,25 @@
-import { FormattedMessage } from "react-intl";
+import { FiFileText } from "react-icons/fi";
+import { FormattedMessage, useIntl } from "react-intl";
 import { Reveal, Stagger, StaggerItem } from "../ui/motion";
 import Counter from "../ui/counter";
 
 // Numbers are locale-independent; only the labels are translated.
 const STATS = [
-  { value: 5, suffix: "+", labelId: "about.stat.years" },
-  { value: 4, labelId: "about.stat.school" },
-  { value: 400, prefix: "~", labelId: "about.stat.students" },
-  { value: 540, suffix: "+", labelId: "about.stat.tests" },
+  { value: 6, labelId: "about.stat.live" },
+  { value: 1200, suffix: "+", labelId: "about.stat.tests" },
+  { value: 250, prefix: "~", labelId: "about.stat.students" },
+  { value: 3, suffix: "+", labelId: "about.stat.school" },
 ];
 
+// Files in public/cv; the Uzbek page links the Russian CV.
+const CV = {
+  ru: "/cv/Farkhod-Nomonov-CV-ru.pdf",
+  en: "/cv/Farkhod-Nomonov-CV-en.pdf",
+  uz: "/cv/Farkhod-Nomonov-CV-ru.pdf",
+};
+
 function About() {
+  const { locale } = useIntl();
   return (
     <section id="about" className="section">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -24,6 +33,10 @@ function About() {
           <p className="mt-8 max-w-[62ch] text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
             <FormattedMessage id="about.text" />
           </p>
+          <a href={CV[locale]} target="_blank" rel="noopener" className="btn-ghost mt-8">
+            <FiFileText size={18} aria-hidden="true" />
+            <FormattedMessage id="about.cv" />
+          </a>
         </Reveal>
 
         <Stagger as="dl" className="grid grid-cols-2 gap-3 self-end sm:gap-4 lg:col-span-5">

@@ -293,7 +293,7 @@ export function LeadershipScreen() {
           </div>
           <div className="rounded-[14px] border border-line bg-surface p-3.5">
             <p className="text-[11px] text-muted">{t("mock.lead.students")}</p>
-            <p className="mt-1 font-display text-[26px] font-semibold">396</p>
+            <p className="mt-1 font-display text-[26px] font-semibold">248</p>
           </div>
           <div className="rounded-[14px] border border-line bg-surface p-3.5">
             <p className="text-[11px] text-muted">{t("mock.week")}</p>

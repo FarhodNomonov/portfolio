@@ -107,3 +107,41 @@ export function Decisions({ items }) {
     </>
   );
 }
+
+/**
+ * Phone screenshots: a swipeable row on phones, all in one row on wide screens.
+ * `items`: { src, altId, width?, height? }.
+ */
+export function Phones({ items, children }) {
+  const intl = useIntl();
+  return (
+    <Reveal className="mt-16 sm:mt-20">
+      <Stagger
+        as="ul"
+        className={`-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 ${
+          items.length === 3 ? "sm:grid-cols-3 lg:gap-8 lg:px-24" : "sm:grid-cols-4"
+        }`}
+      >
+        {items.map(({ src, altId, width = 585, height = 1266 }) => (
+          <StaggerItem as="li" key={altId} className="w-[62%] shrink-0 snap-center sm:w-auto">
+            <figure className="card overflow-hidden rounded-[2rem] p-2">
+              <img
+                src={src}
+                alt={intl.formatMessage({ id: altId })}
+                width={width}
+                height={height}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full rounded-[1.5rem]"
+              />
+            </figure>
+            <p aria-hidden="true" className="mt-3 text-center text-sm text-muted">
+              <FormattedMessage id={altId} />
+            </p>
+          </StaggerItem>
+        ))}
+      </Stagger>
+      {children}
+    </Reveal>
+  );
+}

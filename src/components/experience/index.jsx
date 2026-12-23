@@ -7,6 +7,7 @@ const ITEMS = [
   { titleId: "experience.item1.title", textId: "experience.item1.text" },
   { titleId: "experience.item2.title", textId: "experience.item2.text" },
   { titleId: "experience.item3.title", textId: "experience.item3.text" },
+  { titleId: "experience.item4.title", textId: "experience.item4.text" },
 ];
 
 /** Vertical timeline whose glowing line fills as the list scrolls by. */

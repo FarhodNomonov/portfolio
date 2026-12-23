@@ -1,8 +1,7 @@
-import { FormattedMessage, useIntl } from "react-intl";
+import { FormattedMessage } from "react-intl";
 import { FiSlash, FiMic, FiWifiOff, FiTrendingUp, FiExternalLink } from "react-icons/fi";
-import { Reveal, Stagger, StaggerItem } from "../../ui/motion";
 import { ArchitectureFigure } from "../Architecture";
-import { ArchitectureBlock, CaseHeader, Decisions, Stats } from "../parts";
+import { ArchitectureBlock, CaseHeader, Decisions, Phones, Stats } from "../parts";
 import home from "../../../assets/img/botajon/home.webp";
 import sharlar from "../../../assets/img/botajon/sharlar.webp";
 import shakllar from "../../../assets/img/botajon/shakllar.webp";
@@ -19,7 +18,7 @@ const BADGES = [
 ];
 
 const STATS = [
-  { value: 21, labelId: "botajon.stat.games" },
+  { value: 22, labelId: "botajon.stat.games" },
   { value: 3, labelId: "botajon.stat.langs" },
   { value: 430, suffix: "+", labelId: "botajon.stat.phrases" },
   { value: 0, labelId: "botajon.stat.ads" },
@@ -27,10 +26,10 @@ const STATS = [
 
 // Real screenshots of the game (phone, 390 × 844).
 const SCREENS = [
-  { src: home, altId: "botajon.screen.home" },
-  { src: sharlar, altId: "botajon.screen.sharlar" },
-  { src: shakllar, altId: "botajon.screen.shakllar" },
-  { src: pazl, altId: "botajon.screen.pazl" },
+  { src: home, width: 390, height: 844, altId: "botajon.screen.home" },
+  { src: sharlar, width: 390, height: 844, altId: "botajon.screen.sharlar" },
+  { src: shakllar, width: 390, height: 844, altId: "botajon.screen.shakllar" },
+  { src: pazl, width: 390, height: 844, altId: "botajon.screen.pazl" },
 ];
 
 const DECISIONS = [
@@ -89,43 +88,18 @@ const ARCH_MOBILE = {
 
 /** Case study: Boʻtajon, free learning games for toddlers (lazy chunk). */
 export default function BotajonCase() {
-  const intl = useIntl();
   return (
     <div>
       <CaseHeader badges={BADGES} title="Boʻtajon" subtitleId="botajon.subtitle" textId="botajon.text" stack={STACK} />
 
-      {/* Phone screenshots: a swipeable row on phones, four in a row on wide screens. */}
-      <Reveal className="mt-16 sm:mt-20">
-        <Stagger
-          as="ul"
-          className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0"
-        >
-          {SCREENS.map(({ src, altId }) => (
-            <StaggerItem as="li" key={altId} className="w-[62%] shrink-0 snap-center sm:w-auto">
-              <figure className="card overflow-hidden rounded-[2rem] p-2">
-                <img
-                  src={src}
-                  alt={intl.formatMessage({ id: altId })}
-                  width="390"
-                  height="844"
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full rounded-[1.5rem]"
-                />
-              </figure>
-              <p className="mt-3 text-center text-sm text-muted">
-                <FormattedMessage id={altId} />
-              </p>
-            </StaggerItem>
-          ))}
-        </Stagger>
+      <Phones items={SCREENS}>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a href={BOTAJON_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost">
             <FiExternalLink size={18} aria-hidden="true" />
             <FormattedMessage id="botajon.play" />
           </a>
         </div>
-      </Reveal>
+      </Phones>
 
       <Stats items={STATS} />
 

@@ -32,7 +32,7 @@ for (const locale of LOCALES) {
     jobTitle: "Full-stack developer",
     url: url(locale),
     image: `${SITE_URL}/icon-512.png`,
-    knowsAbout: ["Laravel", "React", "Flutter", "PostgreSQL", "Docker", "CRM"],
+    knowsAbout: ["Laravel", "React", "React Native", "TypeScript", "PostgreSQL", "Docker", "CRM"],
     address: { "@type": "PostalAddress", addressCountry: "UZ" },
   };
 
